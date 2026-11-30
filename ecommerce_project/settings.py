@@ -35,11 +35,11 @@ if not SECRET_KEY:
     SECRET_KEY = 'dev-fallback-secret-key-change-me-in-env'
 
 DEBUG = False
-ALLOWED_HOSTS = (
-    [host.strip() for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if host.strip()]
-    if IS_PRODUCTION
-    else ['127.0.0.1', 'localhost', 'testserver']
-)
+ALLOWED_HOSTS = ["game-shop-jjv5.onrender.com" ]
+  
+
+
+
 
 
 # Application definition
@@ -181,4 +181,16 @@ else:
     SESSION_COOKIE_SECURE = False
     CSRF_COOKIE_SECURE = False
 
-    
+# Static files
+
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
