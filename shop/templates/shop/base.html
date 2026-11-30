@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Game Steam — Магазин ігор{% endblock %}</title>
+    <style>
+        :root {
+            --steam-header: #171a21;
+            --steam-bg: #1b2838;
+            --steam-card: #16202d;
+            --steam-card-hover: #2a475e;
+            --steam-blue: #66c0f4;
+            --steam-text: #c7d5e0;
+            --steam-muted: #8f98a0;
+            --steam-green-top: #75b022;
+            --steam-green-bottom: #588a1b;
+            --steam-green-text: #d2efa9;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #2a475e 0%, #1b2838 35%, #171a21 100%);
+            background-attachment: fixed;
+            color: var(--steam-text);
+            min-height: 100vh;
+        }
+
+        /* Верхня навігація у стилі Steam */
+        header {
+            background-color: var(--steam-header);
+            padding: 18px 0;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid #2a475e;
+        }
+
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--steam-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: var(--steam-text);
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--steam-blue);
+        }
+
+        .cart-badge {
+            background: linear-gradient(90deg, #5c7e10 0%, #75b022 100%);
+            color: #fff !important;
+            padding: 6px 14px;
+            border-radius: 2px;
+            font-weight: bold;
+        }
+
+        .cart-badge:hover {
+            filter: brightness(1.15);
+        }
+
+        /* Основний контейнер */
+        .main-wrapper {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Хлібні крихти (Breadcrumbs) */
+        .breadcrumbs {
+            margin: 10px 0 20px;
+            font-size: 13px;
+            color: var(--steam-muted);
+        }
+
+        .breadcrumbs a {
+            color: var(--steam-blue);
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        /* Фірмові кнопки Steam */
+        .btn-steam-green {
+            display: inline-block;
+            background: linear-gradient(to bottom, var(--steam-green-top) 5%, var(--steam-green-bottom) 95%);
+            color: var(--steam-green-text);
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.3);
+            transition: all 0.15s ease;
+        }
+
+        .btn-steam-green:hover {
+            background: linear-gradient(to bottom, #8ed629 5%, #6aa621 95%);
+            color: #fff;
+        }
+
+        .btn-steam-blue {
+            display: inline-block;
+            background: rgba(103, 193, 245, 0.2);
+            color: var(--steam-blue);
+            border: 1px solid rgba(103, 193, 245, 0.4);
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+        .btn-steam-blue:hover {
+            background: var(--steam-blue);
+            color: #171a21;
+        }
+
+        /* Поля вводу у темному стилі */
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            background-color: #324965;
+            border: 1px solid #1b2838;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 3px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #8f98a0;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--steam-blue);
+            box-shadow: 0 0 5px rgba(102, 192, 244, 0.4);
+        }
+
+        /* Помилки та підказки форм Django */
+        .errorlist {
+            list-style: none;
+            margin: 0 0 8px;
+            padding: 8px 12px;
+            background: rgba(217, 83, 79, 0.15);
+            border-left: 3px solid #d9534f;
+            color: #ff8a85;
+            font-size: 13px;
+        }
+        .helptext, .helptext ul { color: var(--steam-muted); font-size: 12px; }
+        form p label { display: block; margin-bottom: 4px; }
+        .steam-panel form input[type="text"],
+        .steam-panel form input[type="email"],
+        .steam-panel form input[type="password"] { width: 100%; }
+
+        /* Картки та блоки */
+        .steam-panel {
+            background: rgba(22, 32, 45, 0.9);
+            border: 1px solid #2a475e;
+            border-radius: 3px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="{% url 'shop:product_list' %}" class="logo">
+                🎮 GAME<span>STEAM</span>
+            </a>
+            <nav class="nav-links">
+                <a href="{% url 'shop:product_list' %}">Крамниця</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:profile' %}">👤 {{ user.username }}</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Увійти</a>
+                    <a href="{% url 'accounts:register' %}">Реєстрація</a>
+                {% endif %}
+                <a href="{% url 'cart:cart_detail' %}" class="cart-badge">
+                    🛒 Кошик{% with total_items=cart|length %}{% if total_items > 0 %} ({{ total_items }}){% endif %}{% endwith %}
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="steam-panel" style="margin-bottom: 15px; padding: 12px 16px; border-left: 3px solid {% if message.tags == 'error' %}#d9534f{% else %}#75b022{% endif %};">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>
